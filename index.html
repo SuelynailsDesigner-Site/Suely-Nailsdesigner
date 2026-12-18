@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lúnula | Estúdio de unhas, alongamento e nail art</title>
+<meta name="description" content="Estúdio especializado em manicure, esmaltação em gel, alongamento em gel e fibra de vidro, nail art e pedicure. Veja a galeria e peça seu horário pelo WhatsApp.">
+<meta name="theme-color" content="#e9cdc4">
+<!-- Compartilhamento: depois de publicar, use o endereço completo em og:image e og:url -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Lúnula | Estúdio de unhas">
+<meta property="og:description" content="Alongamento, esmaltação em gel e nail art com hora marcada. Veja a galeria e peça seu horário.">
+<meta property="og:image" content="assets/img/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion:reduce)').matches?' calmo':'')</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Abertura: uma unha recebendo esmalte -->
+<div class="abertura" id="abertura" aria-hidden="true">
+  <svg viewBox="0 0 100 200">
+    <defs><clipPath id="abClip"><path d="M10 92 L10 150 C10 178 30 190 50 190 C70 190 90 178 90 150 L90 92 C90 55 66 16 50 10 C34 16 10 55 10 92 Z"/></clipPath>
+    <linearGradient id="abCor" x1="0" x2="1"><stop stop-color="#a65a63"/><stop offset=".45" stop-color="#dfa7a2"/><stop offset="1" stop-color="#9a4d58"/></linearGradient></defs>
+    <path class="ab-linha" d="M10 92 L10 150 C10 178 30 190 50 190 C70 190 90 178 90 150 L90 92 C90 55 66 16 50 10 C34 16 10 55 10 92 Z"/>
+    <g clip-path="url(#abClip)">
+      <path class="ab-tinta" d="M-10 0 Q50 -34 110 0 V230 H-10 Z" fill="url(#abCor)"/>
+      <path class="ab-luz" d="M28 40 Q22 90 25 150" />
+    </g>
+  </svg>
+</div>
+
+<div class="progresso" aria-hidden="true"><i id="progresso"></i></div>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20a13 13 0 0 1 26 0 19 19 0 0 0-26 0Z"/></svg><span data-cfg="nome">Lúnula</span></a>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="#servicos">Serviços</a><a href="#formatos">Formatos</a><a href="#galeria">Galeria</a><a href="#estudio">O estúdio</a><a href="#contato">Contato</a>
+    <a class="bt bt-cheio" href="#agendar"><span>Agendar</span></a>
+  </nav>
+  <button class="abre-menu" id="abreMenu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i></button>
+</header>
+
+<main id="conteudo">
+
+<section class="hero" id="inicio" aria-label="Apresentação">
+  <div class="palco">
+    <div class="hero-reserva" id="heroReserva" aria-hidden="true"></div>
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="arcos" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-texto" id="heroTexto">
+      <h1 class="palavras">Unhas feitas para a luz</h1>
+      <p class="hero-sub">Alongamento, esmaltação em gel e nail art com hora marcada. Cada formato é esculpido para a sua mão.</p>
+      <div class="acoes hero-acoes"><a class="bt bt-cheio" href="#agendar"><span>Agendar horário</span></a><a class="bt" href="#galeria"><span>Ver a galeria</span></a></div>
+    </div>
+    <div class="hero-trocas" id="heroTrocas">
+      <button class="pausa" id="heroPausa" aria-label="Pausar troca de fotos"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p1" d="M6 4v12M14 4v12"/><path class="p2" d="M6 4l10 6-10 6z"/></svg></button>
+    </div>
+    <p class="manifesto palavras" id="manifesto">A luz revela cada detalhe: a curvatura, a ponta, o brilho. É por isso que o acabamento vem primeiro.</p>
+  </div>
+</section>
+
+<section class="servicos curva" id="servicos">
+  <div class="caixa">
+    <div class="cab"><h2 class="palavras">O que fazemos pelas suas mãos</h2><p class="surge">Escolha o procedimento e o pedido já vai com ele preenchido.</p></div>
+    <div class="cartoes" id="listaServicos"></div>
+  </div>
+</section>
+
+<section class="formatos curva" id="formatos">
+  <div class="caixa formatos-grade">
+    <div class="formatos-texto">
+      <h2 class="palavras">Monte a sua unha</h2>
+      <p class="surge">Combine formato, cor e acabamento. O resultado segue junto com o seu pedido de horário.</p>
+      <fieldset class="surge"><legend>Formato</legend><div class="opcoes op-formas" id="opFormas"></div></fieldset>
+      <fieldset class="surge"><legend>Cor: <b id="nomeCor"></b></legend><div class="opcoes op-cores" id="opCores"></div></fieldset>
+      <fieldset class="surge"><legend>Acabamento</legend><div class="opcoes op-acab" id="opAcab"></div></fieldset>
+      <button class="bt bt-claro" id="levarEstilo"><span>Agendar com este estilo</span></button>
+    </div>
+    <div class="vitrine" id="vitrine"></div>
+  </div>
+</section>
+
+<section class="galeria curva" id="galeria">
+  <div class="caixa larga">
+    <div class="cab"><h2 class="palavras">Inspirações para a próxima visita</h2><p class="surge">Fotos ilustrativas. Toque em uma delas para ver de perto.</p></div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+    <p class="so-leitor" id="contagem" aria-live="polite"></p>
+    <div class="mosaico" id="mosaico"></div>
+  </div>
+</section>
+
+<section class="estudio curva" id="estudio">
+  <div class="caixa">
+    <div class="cab"><h2 class="palavras">Um estúdio que trabalha com calma</h2></div>
+    <div class="historia">
+      <div class="historia-fotos" id="historiaFotos" aria-hidden="true"></div>
+      <div class="historia-textos" id="historiaTextos">
+        <article data-foto="profissional" data-foco="40% 40%"><h3 id="profNome">A profissional</h3><p id="profHistoria">Aqui cada atendimento começa pela conversa: como você usa as mãos, o que já tentou e o que espera ver no espelho. Só depois vêm a lixa e o pincel.</p><p id="profExp" hidden></p></article>
+        <article data-foto="atendimento" data-foco="50% 50%"><h3>Especialização em unhas</h3><p>O estúdio se dedica a unhas e nada mais. Alongamento, gel e nail art pedem técnica própria, e cada uma tem seu preparo, seu tempo de cura e seu acabamento.</p></article>
+        <article data-foto="luvas" data-foco="55% 50%"><h3>Higiene à vista</h3><p>Bancada limpa, luvas e instrumentos preparados para cada cliente. Se quiser saber como o material é higienizado, pergunte: mostramos o processo.</p></article>
+        <article data-foto="esmaltacao-clara" data-foco="50% 40%"><h3>Detalhe até o fim</h3><p>Antes de encerrar, as duas mãos são conferidas sob a luz: simetria, curvatura e brilho. O atendimento termina quando você aprova o resultado.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="avaliacoes" id="avaliacoes">
+  <div class="caixa">
+    <div class="cab"><h2 class="palavras">O que dizem as clientes</h2>
+      <div class="setas"><button id="avAnt" aria-label="Avaliação anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="avProx" aria-label="Próxima avaliação"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+    <p class="nota-demo" id="notaDemo">Cartões de exemplo. As avaliações verdadeiras entram aqui.</p>
+    <div class="trilho" id="trilho" tabindex="0" role="region" aria-label="Avaliações"></div>
+    <div class="pontos" id="pontos" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="agendar curva" id="agendar">
+  <div class="caixa agendar-grade">
+    <div>
+      <h2 class="palavras">Peça seu horário</h2>
+      <p class="surge">Preencha, confira a mensagem e envie pelo WhatsApp. O horário só fica reservado depois que o estúdio responder confirmando.</p>
+      <form id="form" novalidate>
+        <div class="campo"><label for="fNome">Seu nome</label><input id="fNome" name="nome" autocomplete="name" maxlength="60" required aria-describedby="eNome"><small id="eNome" class="erro"></small></div>
+        <div class="campo"><label for="fServico">Procedimento</label><select id="fServico" name="servico" required aria-describedby="eServico"><option value="">Escolha um procedimento</option></select><small id="eServico" class="erro"></small></div>
+        <div class="dupla">
+          <div class="campo"><label for="fData">Data de preferência</label><input id="fData" name="data" type="date" required aria-describedby="eData"><small id="eData" class="erro"></small></div>
+          <div class="campo"><label for="fHora">Horário de preferência</label><input id="fHora" name="hora" type="time" step="900" required aria-describedby="eHora"><small id="eHora" class="erro"></small></div>
+        </div>
+        <div class="campo" id="campoEstilo" hidden><span class="rotulo">Estilo escolhido</span><div class="estilo"><i id="estiloCor"></i><span id="estiloTexto"></span><button type="button" id="tirarEstilo" aria-label="Remover estilo escolhido"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div></div>
+        <div class="campo"><label for="fObs">Observações (opcional)</label><textarea id="fObs" name="obs" rows="2" maxlength="300"></textarea></div>
+        <button class="bt bt-cheio bt-g" type="submit"><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><use href="#icZap"/></svg><span>Enviar pelo WhatsApp</span></button>
+        <p class="retorno" id="retorno" role="status"></p>
+      </form>
+    </div>
+    <div class="conversa surge" aria-hidden="true">
+      <div class="conversa-topo"><svg viewBox="0 0 32 32"><path d="M3 20a13 13 0 0 1 26 0 19 19 0 0 0-26 0Z"/></svg><div><b data-cfg="nome">Lúnula</b><small>Prévia da sua mensagem</small></div></div>
+      <div class="balao" id="balao"></div>
+    </div>
+  </div>
+</section>
+
+<section class="perguntas" id="perguntas">
+  <div class="caixa perguntas-grade"><h2 class="palavras">Perguntas frequentes</h2><div id="listaPerguntas"></div></div>
+</section>
+
+<section class="insta" id="instagram">
+  <div class="caixa larga">
+    <div class="cab"><h2 class="palavras">No Instagram</h2><a class="bt" id="linkInsta" href="#instagram"><span>Seguir</span></a></div>
+    <div class="feed" id="feed"></div>
+  </div>
+</section>
+
+<section class="contato curva" id="contato">
+  <div class="caixa contato-grade">
+    <figure class="contato-foto" id="contatoFoto"></figure>
+    <div>
+      <h2 class="palavras">Onde nos encontrar</h2>
+      <dl id="dadosContato"></dl>
+      <h3>Horário de funcionamento</h3>
+      <table id="horarios"><tbody></tbody></table>
+      <div class="acoes"><a class="bt bt-claro" data-zap="Olá! Gostaria de falar com o estúdio." href="#agendar"><span>Conversar no WhatsApp</span></a><a class="bt bt-vazado" id="linkMapa" href="#contato" hidden><span>Como chegar</span></a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="caixa">
+    <div class="rodape-marca" aria-hidden="true"><span data-cfg="nome">Lúnula</span></div>
+    <div class="rodape-linhas">
+      <nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#formatos">Formatos</a><a href="#galeria">Galeria</a><a href="#estudio">O estúdio</a><a href="#avaliacoes">Avaliações</a><a href="#perguntas">Perguntas</a><a href="#instagram">Instagram</a><a href="#contato">Contato</a></nav>
+      <a class="ao-topo" href="#inicio">Voltar ao topo</a>
+    </div>
+    <p class="legal">© <span id="ano"></span> <span data-cfg="nome">Lúnula</span>. Os horários são confirmados pelo atendimento do estúdio.</p>
+  </div>
+</footer>
+
+<a class="zap-flutua" id="zapFlutua" data-zap="Olá! Vim pelo site e gostaria de agendar um horário." href="#agendar" aria-label="Agendar pelo WhatsApp"><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><use href="#icZap"/></svg></a>
+
+<dialog class="lupa" id="lupa" aria-label="Foto ampliada">
+  <div class="lupa-palco" id="lupaPalco"></div>
+  <p class="lupa-legenda" id="lupaLegenda" aria-live="polite"></p>
+  <button class="lupa-fecha" id="lupaFecha" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="lupa-ant" id="lupaAnt" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lupa-prox" id="lupaProx" aria-label="Próxima foto"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <a class="bt bt-claro lupa-zap" id="lupaZap" href="#agendar"><span>Quero esta</span></a>
+</dialog>
+
+<svg hidden><symbol id="icZap" viewBox="0 0 24 24"><path d="M12 2.5a9.4 9.4 0 0 0-8 14.3L2.6 21.5l4.8-1.3A9.4 9.4 0 1 0 12 2.5Zm0 1.7a7.7 7.7 0 1 1-4 14.3l-.3-.2-2.8.7.8-2.7-.2-.3A7.7 7.7 0 0 1 12 4.2Zm-3 3.6c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 2.1s.9 2.5 1 2.6c.2.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.1.7.5-.1 1.5-.7 1.8-1.3.2-.6.2-1.1.1-1.2l-.5-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.5-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.8c-.2-.5-.4-.4-.5-.4H9Z"/></symbol></svg>
+<noscript><p style="padding:2rem;text-align:center">Ative o JavaScript para ver a galeria e montar seu pedido de horário.</p></noscript>
+
+<script src="js/config.js"></script>
+<script src="js/fotos.js"></script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
